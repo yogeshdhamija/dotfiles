@@ -97,13 +97,17 @@ source ~/.config/vim/settings.vim
     command!          TOGGLEDEBUGGERUI call ToggleDebuggerUi()
     command!          DEBUG            call StartDebugger()
     command! -bar -bang -nargs=? -complete=buffer BD
-                \ try | call CloseBuffer(<q-args>, <bang>0)
-                \ | catch | echohl ErrorMsg | echomsg substitute(v:exception, '^Vim\%((\a\+)\)\=:', '', '')
-                \ | echohl None | endtry
+                \ let s:error = ''
+                \ | try | call CloseBuffer(<q-args>, <bang>0)
+                \ | catch | let s:error = substitute(v:exception, '^Vim\%((\a\+)\)\=:', '', '')
+                \ | endtry
+                \ | if !empty(s:error) | echoerr s:error | endif
     command! -bar -bang -nargs=? -complete=buffer BL
-                \ try | call CloseBufferToList(<q-args>, <bang>0)
-                \ | catch | echohl ErrorMsg | echomsg substitute(v:exception, '^Vim\%((\a\+)\)\=:', '', '')
-                \ | echohl None | endtry
+                \ let s:error = ''
+                \ | try | call CloseBufferToList(<q-args>, <bang>0)
+                \ | catch | let s:error = substitute(v:exception, '^Vim\%((\a\+)\)\=:', '', '')
+                \ | endtry
+                \ | if !empty(s:error) | echoerr s:error | endif
 
 " Right click menu
 	function! PopUpItemWorks(name, mode) abort
@@ -180,37 +184,36 @@ source ~/.config/vim/settings.vim
 		" 	B = what appears in the popup menu to describe the icon
 		" 	C = what appears as the "hint text" (usually what command/keymap would be run)
 		" 	D = what actually runs
-        nnoremenu ToolBar.󰆓\ Save<Tab>:w                         <Cmd>write<CR>
-        nnoremenu ToolBar.󰕌\ Undo<Tab>u                          u
-        nnoremenu ToolBar.󰑎\ Redo<Tab>^R                         <C-R>
-        anoremenu ToolBar.-listbuffers-                          <Nop>
-        nmenu     ToolBar.󰈢\ List\ buffers<Tab>\\bb              \bb
-        anoremenu ToolBar.-open-                                 <Nop>
-        nmenu     ToolBar.󰈞\ Open\ file<Tab>\\oo                 \oo
-        xmenu     ToolBar.󰈞\ Open\ file                          \oo
-        nmenu     ToolBar.󱎸\ Find\ in\ files<Tab>\\ff            \ff
-        xmenu     ToolBar.󱎸\ Find\ in\ files                     \ff
-        nmenu     ToolBar.󰉋\ Browse\ directory<Tab>\\dd          \dd
-        nmenu     ToolBar.󰚩\ Model\ chat<Tab>\\mm                \mm
-        xmenu     ToolBar.󰚩\ Model\ chat                         \m
-        nmenu     ToolBar.󰆍\ Terminal<Tab>\\tt                   \tt
-        xmenu     ToolBar.󰆍\ Terminal                            \t
-        anoremenu ToolBar.-windows-                              <Nop>
-        nnoremenu ToolBar.󰯋\ Split<Tab>^Ws                       <C-W>s
-        nnoremenu ToolBar.󰯌\ Split\ vertically<Tab>^Wv           <C-W>v
-        nnoremenu ToolBar.󰊓\ Only\ this\ window<Tab>:ONLY        <Cmd>ONLY<CR>
-        nnoremenu ToolBar.󰖭\ Quit\ window<Tab>:q                 <Cmd>confirm quit<CR>
-        anoremenu ToolBar.-buffers-                              <Nop>
-        nnoremenu ToolBar.󰅖\ Close\ buffer<Tab>:bd               <Cmd>bdelete<CR>
-        nnoremenu ToolBar.󰐓\ Close\ buffer\ to\ list<Tab>:BL     <Cmd>BL<CR>
-        nnoremenu ToolBar.󰃢\ Close\ hidden\ buffers<Tab>:CLO     <Cmd>if ClickableConfirm('Close hidden buffers?', "&Yes\n&No", 2) == 1 <Bar> execute 'CLOSEHIDDENBUFFERS' <Bar> endif<CR>
-        nnoremenu ToolBar.󰗩\ Close\ hidden\ buffers\ and\ terminals<Tab>:CLO! <Cmd>if ClickableConfirm('Close hidden buffers and terminals?', "&Yes\n&No", 2) == 1 <Bar> execute 'CLOSEHIDDENBUFFERS!' <Bar> endif<CR>
-        anoremenu ToolBar.-marks-                                <Nop>
-        nnoremenu ToolBar.󰃀\ Marks<Tab>:MarkList                 <Cmd>MarkList<CR>
-        nnoremenu ToolBar.󰧎\ Delete\ all\ marks<Tab>:DELMARKS    <Cmd>if ClickableConfirm('Delete all marks?', "&Yes\n&No", 2) == 1 <Bar> DELMARKS <Bar> endif<CR>
-        anoremenu ToolBar.-jumps-                                <Nop>
-        nnoremenu ToolBar.󰁍\ Back<Tab>^O                         <C-O>
-        nnoremenu ToolBar.󰁔\ Forward<Tab>^I                      <C-I>
+        nnoremenu ToolBar.󰆓\ Save<Tab>:w                                                      <Cmd>write<CR>
+        nnoremenu ToolBar.󰕌\ Undo<Tab>u                                                       u
+        nnoremenu ToolBar.󰑎\ Redo<Tab>^R                                                      <C-R>
+        anoremenu ToolBar.-listbuffers-                                                       <Nop>
+        nmenu     ToolBar.󰈢\ List\ buffers<Tab>\\bb                                           \bb
+        anoremenu ToolBar.-open-                                                              <Nop>
+        nmenu     ToolBar.󰈞\ Open\ file<Tab>\\oo                                              \oo
+        xmenu     ToolBar.󰈞\ Open\ file                                                       \oo
+        nmenu     ToolBar.󱎸\ Find\ in\ files<Tab>\\ff                                         \ff
+        xmenu     ToolBar.󱎸\ Find\ in\ files                                                  \ff
+        nmenu     ToolBar.󰉋\ Browse\ directory<Tab>\\dd                                       \dd
+        nmenu     ToolBar.󰚩\ Model\ chat<Tab>\\mm                                             \mm
+        xmenu     ToolBar.󰚩\ Model\ chat                                                      \m
+        nmenu     ToolBar.󰆍\ Terminal<Tab>\\tt                                                \tt
+        xmenu     ToolBar.󰆍\ Terminal                                                         \t
+        anoremenu ToolBar.-windows-                                                           <Nop>
+        nnoremenu ToolBar.󰯋\ Split<Tab>^Ws                                                    <C-W>s
+        nnoremenu ToolBar.󰯌\ Split\ vertically<Tab>^Wv                                        <C-W>v
+        nnoremenu ToolBar.󰊓\ Only\ this\ window<Tab>:ONLY                                     <Cmd>ONLY<CR>
+        nnoremenu ToolBar.󰖭\ Quit\ window<Tab>:q                                              <Cmd>confirm quit<CR>
+        anoremenu ToolBar.-marks-                                                             <Nop>
+        nnoremenu ToolBar.󰃀\ Marks<Tab>:MarkList                                              <Cmd>MarkList<CR>
+        nnoremenu ToolBar.󰧎\ Delete\ all\ marks<Tab>:DELMARKS                                 <Cmd>if ClickableConfirm('Delete all marks?', "&Yes\n&No", 2) == 1 <Bar> DELMARKS <Bar> endif<CR>
+        anoremenu ToolBar.-buffers-                                                           <Nop>
+        nnoremenu ToolBar.󰐓\ Close\ buffer\ to\ list<Tab>:BL                                  <Cmd>try <Bar> BL <Bar> catch <Bar> if ClickableConfirm(v:exception . "\nClose anyway?", "&Yes\n&No", 2) == 1 <Bar> BL! <Bar> endif <Bar> endtry<CR>
+        nnoremenu ToolBar.󰃢\ Close\ hidden\ buffers<Tab>:CLOSEHIDDENBUFFERS     			  <Cmd>if ClickableConfirm('Close hidden buffers?', "&Yes\n&No", 2) == 1 <Bar> execute 'CLOSEHIDDENBUFFERS' <Bar> endif<CR>
+        nnoremenu ToolBar.󰗩\ Close\ hidden\ buffers\ and\ terminals<Tab>:CLOSEHIDDENBUFFERS!  <Cmd>if ClickableConfirm('Close hidden buffers and terminals?', "&Yes\n&No", 2) == 1 <Bar> execute 'CLOSEHIDDENBUFFERS!' <Bar> endif<CR>
+        anoremenu ToolBar.-jumps-                                                             <Nop>
+        nnoremenu ToolBar.󰁍\ Back<Tab>^O                                                      <C-O>
+        nnoremenu ToolBar.󰁔\ Forward<Tab>^I                                                   <C-I>
 
         let g:toolbar_menu_state = {
                     \ '󰈢 List buffers': 'ListedBuffersState',
