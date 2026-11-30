@@ -208,7 +208,7 @@ source ~/.config/vim/settings.vim
         nnoremenu ToolBar.󰃀\ Marks<Tab>:MarkList                                              <Cmd>MarkList<CR>
         nnoremenu ToolBar.󰧎\ Delete\ all\ marks<Tab>:DELMARKS                                 <Cmd>if ClickableConfirm('Delete all marks?', "&Yes\n&No", 2) == 1 <Bar> DELMARKS <Bar> endif<CR>
         anoremenu ToolBar.-buffers-                                                           <Nop>
-        nnoremenu ToolBar.󰐓\ Close\ buffer\ to\ list<Tab>:BL                                  <Cmd>try <Bar> BL <Bar> catch <Bar> if ClickableConfirm(v:exception . "\nClose anyway?", "&Yes\n&No", 2) == 1 <Bar> BL! <Bar> endif <Bar> endtry<CR>
+        nnoremenu ToolBar.×\ Close\ buffer\ to\ list<Tab>:BL                                  <Cmd>try <Bar> BL <Bar> catch <Bar> if ClickableConfirm(v:exception . "\nClose anyway?", "&Yes\n&No", 2) == 1 <Bar> BL! <Bar> endif <Bar> endtry<CR>
         nnoremenu ToolBar.󰃢\ Close\ hidden\ buffers<Tab>:CLOSEHIDDENBUFFERS     			  <Cmd>if ClickableConfirm('Close hidden buffers?', "&Yes\n&No", 2) == 1 <Bar> execute 'CLOSEHIDDENBUFFERS' <Bar> endif<CR>
         nnoremenu ToolBar.󰗩\ Close\ hidden\ buffers\ and\ terminals<Tab>:CLOSEHIDDENBUFFERS!  <Cmd>if ClickableConfirm('Close hidden buffers and terminals?', "&Yes\n&No", 2) == 1 <Bar> execute 'CLOSEHIDDENBUFFERS!' <Bar> endif<CR>
         anoremenu ToolBar.-jumps-                                                             <Nop>
