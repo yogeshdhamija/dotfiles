@@ -117,56 +117,66 @@ source ~/.config/vim/settings.vim
 		call PopUpStart(5, 0)
 		if a:entry
 			call PopUpItem('nmenu',     'Open',  '<CR>')
-			call PopUpItem('xnoremenu', 'Open',  '<Nop>')
 			call PopUpItem('nnoremenu', 'Close', 'dd')
-			call PopUpItem('xnoremenu', 'Close', 'd')
+
+			call PopUpItem('xnoremenu', 'Open',  '<Esc><CR>')
+			call PopUpItem('xnoremenu', 'Close', 'Vd')
 		endif
 	endfunction
 	function! MarkListPopUp(entry) abort
 		call PopUpStart(11, 0)
 		if a:entry
 			call PopUpItem('nmenu',     'Jump',        '<CR>')
-			call PopUpItem('xnoremenu', 'Jump',        '<Nop>')
 			call PopUpItem('nnoremenu', 'Delete mark', 'dd')
-			call PopUpItem('xnoremenu', 'Delete mark', 'd')
+			
+			call PopUpItem('xnoremenu', 'Jump',        '<Esc><CR>')
+			call PopUpItem('xnoremenu', 'Delete mark', 'Vd')
 		endif
 	endfunction
 	function! DefaultPopUp() abort
 		call PopUpStart(18, 1)
-		call PopUpItem('nnoremenu', 'Expand selection',   'vv')
-		call PopUpItem('xmenu',     'Expand selection',   'v')
+
+		call PopUpItem('nmenu',     'Expand selection',   'vv')
 		call PopUpItem('nnoremenu', 'Shrink selection',   '<Nop>')
-		call PopUpItem('xmenu',     'Shrink selection',   'V')
-		call PopUpItem('nnoremenu', 'Copy',               '<Nop>')
-		call PopUpItem('xnoremenu', 'Copy',               '"+y')
+		call PopUpItem('nnoremenu', 'Copy',               'v"+y')
 		call PopUpItem('nnoremenu', 'Paste',              '"+p')
+
+		call PopUpItem('xmenu',     'Expand selection',   'v')
+		call PopUpItem('xmenu',     'Shrink selection',   'V')
+		call PopUpItem('xnoremenu', 'Copy',               '"+y')
 		call PopUpItem('xnoremenu', 'Paste',              '"+p')
+
 		anoremenu PopUp.-1- <Nop>
+		
 		call PopUpItem('nmenu',     'Hover',              '\h')
-		call PopUpItem('xnoremenu', 'Hover',              '<Nop>')
 		call PopUpItem('nmenu',     'Show error',         '\e')
-		call PopUpItem('xnoremenu', 'Show error',         '<Nop>')
 		call PopUpItem('nmenu',     'Code actions',       '\q')
-		call PopUpItem('xmenu',     'Code actions',       '\q')
 		call PopUpItem('nmenu',     'Definition',         '\gdd')
-		call PopUpItem('xnoremenu', 'Definition',         '<Nop>')
 		call PopUpItem('nmenu',     'Declaration',        '\gDD')
-		call PopUpItem('xnoremenu', 'Declaration',        '<Nop>')
 		call PopUpItem('nmenu',     'References',         '\grr')
-		call PopUpItem('xnoremenu', 'References',         '<Nop>')
 		call PopUpItem('nmenu',     'Implementations',    '\gii')
-		call PopUpItem('xnoremenu', 'Implementations',    '<Nop>')
 		call PopUpItem('nmenu',     'Go to file',         '\gff')
-		call PopUpItem('xnoremenu', 'Go to file',         '<Nop>')
+
+		call PopUpItem('xnoremenu', 'Hover',              '<Esc>\h')
+		call PopUpItem('xnoremenu', 'Show error',         '<Esc>\e')
+		call PopUpItem('xmenu',     'Code actions',       '\q')
+		call PopUpItem('xnoremenu', 'Definition',         '<Esc>\gdd')
+		call PopUpItem('xnoremenu', 'Declaration',        '<Esc>\gDD')
+		call PopUpItem('xnoremenu', 'References',         '<Esc>\grr')
+		call PopUpItem('xnoremenu', 'Implementations',    '<Esc>\gii')
+		call PopUpItem('xnoremenu', 'Go to file',         '<Esc>\gff')
+
 		anoremenu PopUp.-2- <Nop>
+
 		call PopUpItem('nnoremenu', 'Rename',             '<Cmd>RENAME<CR>')
-		call PopUpItem('xnoremenu', 'Rename',             '<Nop>')
 		call PopUpItem('nnoremenu', 'Format',             '<Cmd>FORMAT<CR>')
-		call PopUpItem('xnoremenu', 'Format',             ':FORMAT<CR>')
 		call PopUpItem('nnoremenu', 'Swap with next',     '<Cmd>SWAP<CR>')
-		call PopUpItem('xnoremenu', 'Swap with next',     '<Nop>')
 		call PopUpItem('nnoremenu', 'Swap with previous', '<Cmd>PREVSWAP<CR>')
-		call PopUpItem('xnoremenu', 'Swap with previous', '<Nop>')
+
+		call PopUpItem('xnoremenu', 'Rename',             '<Esc><Cmd>RENAME<CR>')
+		call PopUpItem('xnoremenu', 'Format',             ':FORMAT<CR>')
+		call PopUpItem('xnoremenu', 'Swap with next',     '<Esc><Cmd>SWAP<CR>')
+		call PopUpItem('xnoremenu', 'Swap with previous', '<Esc><Cmd>PREVSWAP<CR>')
 	endfunction
     if has('menu')
         call DefaultPopUp()
@@ -184,34 +194,48 @@ source ~/.config/vim/settings.vim
 		" 	B = what appears in the popup menu to describe the icon
 		" 	C = what appears as the "hint text" (usually what command/keymap would be run)
 		" 	D = what actually runs
+		
         nnoremenu ToolBar.󰆓\ Save<Tab>:w                                                      <Cmd>write<CR>
         nnoremenu ToolBar.󰕌\ Undo<Tab>u                                                       u
         nnoremenu ToolBar.󰑎\ Redo<Tab>^R                                                      <C-R>
+
         anoremenu ToolBar.-listbuffers-                                                       <Nop>
+
         nmenu     ToolBar.󰈢\ List\ buffers<Tab>\\bb                                           \bb
+
         anoremenu ToolBar.-open-                                                              <Nop>
+
         nmenu     ToolBar.󰈞\ Open\ file<Tab>\\oo                                              \oo
-        xmenu     ToolBar.󰈞\ Open\ file                                                       \oo
         nmenu     ToolBar.󱎸\ Find\ in\ files<Tab>\\ff                                         \ff
-        xmenu     ToolBar.󱎸\ Find\ in\ files                                                  \ff
         nmenu     ToolBar.󰉋\ Browse\ directory<Tab>\\dd                                       \dd
         nmenu     ToolBar.󰚩\ Model\ chat<Tab>\\mm                                             \mm
-        xmenu     ToolBar.󰚩\ Model\ chat                                                      \m
         nmenu     ToolBar.󰆍\ Terminal<Tab>\\tt                                                \tt
+
+        xmenu     ToolBar.󰈞\ Open\ file                                                       \oo
+        xmenu     ToolBar.󱎸\ Find\ in\ files                                                  \ff
+        xmenu     ToolBar.󰚩\ Model\ chat                                                      \m
         xmenu     ToolBar.󰆍\ Terminal                                                         \t
+
         anoremenu ToolBar.-windows-                                                           <Nop>
+
         nnoremenu ToolBar.󰯋\ Split<Tab>^Ws                                                    <C-W>s
         nnoremenu ToolBar.󰯌\ Split\ vertically<Tab>^Wv                                        <C-W>v
         nnoremenu ToolBar.󰊓\ Only\ this\ window<Tab>:ONLY                                     <Cmd>ONLY<CR>
         nnoremenu ToolBar.󰖭\ Quit\ window<Tab>:q                                              <Cmd>confirm quit<CR>
+
         anoremenu ToolBar.-marks-                                                             <Nop>
+
         nnoremenu ToolBar.󰃀\ Marks<Tab>:MarkList                                              <Cmd>MarkList<CR>
         nnoremenu ToolBar.󰧎\ Delete\ all\ marks<Tab>:DELMARKS                                 <Cmd>if ClickableConfirm('Delete all marks?', "&Yes\n&No", 2) == 1 <Bar> DELMARKS <Bar> endif<CR>
+
         anoremenu ToolBar.-buffers-                                                           <Nop>
+
         nnoremenu ToolBar.×\ Close\ buffer\ to\ list<Tab>:BL                                  <Cmd>try <Bar> BL <Bar> catch <Bar> if ClickableConfirm(v:exception . "\nClose anyway?", "&Yes\n&No", 2) == 1 <Bar> BL! <Bar> endif <Bar> endtry<CR>
         nnoremenu ToolBar.󰃢\ Close\ hidden\ buffers<Tab>:CLOSEHIDDENBUFFERS     			  <Cmd>if ClickableConfirm('Close hidden buffers?', "&Yes\n&No", 2) == 1 <Bar> execute 'CLOSEHIDDENBUFFERS' <Bar> endif<CR>
         nnoremenu ToolBar.󰗩\ Close\ hidden\ buffers\ and\ terminals<Tab>:CLOSEHIDDENBUFFERS!  <Cmd>if ClickableConfirm('Close hidden buffers and terminals?', "&Yes\n&No", 2) == 1 <Bar> execute 'CLOSEHIDDENBUFFERS!' <Bar> endif<CR>
+
         anoremenu ToolBar.-jumps-                                                             <Nop>
+
         nnoremenu ToolBar.󰁍\ Back<Tab>^O                                                      <C-O>
         nnoremenu ToolBar.󰁔\ Forward<Tab>^I                                                   <C-I>
 
