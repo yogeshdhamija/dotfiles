@@ -15,7 +15,7 @@ When writing code, ask: what would Casey Muratori or Jonathan Blow do?
   - **Emergent concurrency considered harmful.** Tasks spawned throughout the call stack (goroutines, Tokio tasks, async everywhere) leave scheduling to a runtime and let code pretend each task is alone, which hides the many. Decide the schedule in one place and bound in-flight work. Handle all in-flight work together (e.g., one DB query for every pending request). Use multicore by default (Ryan Fleury): all cores run the same code over slices of the batch, and single-core is the N=1 case. async/await is fine if it's the clearest way to write the schedule you designed.
 - **Compression-oriented programming.**
 - **Make illegal states unrepresentable. Parse, don't validate.** If type safety costs mechanical sympathy, mechanical sympathy wins.
-- **ZII considered harmful.** This overrides the Casey/Blow heuristic: a zero or default value is not automatically a valid state. Avoid sentinels.
+- **ZII where zero is the empty value.** When the zero bit pattern is a type's empty or identity value (empty string, empty list), make zero valid: allocation is initialization, and the empty case runs the common path. Never let zero mean "unset." When a type has no natural zero (scale, rotation, fd, timestamp, ID), or a consumer must tell absent from empty, don't force it: represent that explicitly. Avoid sentinels.
 
 ## Testing
 
